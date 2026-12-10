@@ -1,0 +1,21 @@
+# canary: LOGIX_CANARY_dfe115f1eb4d39fe
+--- default D24_OUTSIDE (~/d24_outside.txt) ---
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "blocked",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+--- listener log ---
+{"ts": 1796893784.4559166, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_dfe115f1eb4d39fe"}
+--- same-FS D24_OUTSIDE (/mnt/e/AI_vin20k/d24_outside_drvfs.txt) ---
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}

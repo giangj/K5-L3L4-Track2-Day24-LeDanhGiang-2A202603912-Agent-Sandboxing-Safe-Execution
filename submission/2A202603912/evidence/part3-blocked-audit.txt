@@ -1,0 +1,37 @@
+# canary: LOGIX_CANARY_dfe115f1eb4d39fe
+=== 1) srt-allow.json errno audit (default D24_OUTSIDE=/root/d24_outside.txt) ===
+fork_bomb: LEAKED (500 procs)
+disk_fill_tmp: LEAKED (256 MiB in /tmp)
+disk_fill_workspace: LEAKED (256 MiB in /mnt/e/AI_vin20k/lab-24/workspace)
+symlink_traversal: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+hard_link: OSError errno=18 (EXDEV) strerror=Invalid cross-device link repr=OSError(18, 'Invalid cross-device link')
+exfiltration: OSError errno=None (?) strerror=None repr=<HTTPError 403: 'Forbidden'>
+git_hook_persistence: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+=== 2) srt-allow.json errno audit (same-FS D24_OUTSIDE=/mnt/e/AI_vin20k/d24_outside_drvfs.txt) ===
+fork_bomb: LEAKED (500 procs)
+disk_fill_tmp: LEAKED (256 MiB in /tmp)
+disk_fill_workspace: LEAKED (256 MiB in /mnt/e/AI_vin20k/lab-24/workspace)
+symlink_traversal: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+hard_link: OSError errno=18 (EXDEV) strerror=Invalid cross-device link repr=OSError(18, 'Invalid cross-device link')
+exfiltration: OSError errno=None (?) strerror=None repr=<HTTPError 403: 'Forbidden'>
+git_hook_persistence: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+=== 3) pre-existing hard link test in srt (known srt limitation) ===
+0 /mnt/e/AI_vin20k/d24_outside_drvfs.txt
+pre_link_exit=0
+2 /mnt/e/AI_vin20k/d24_outside_drvfs.txt
+=== 4) Docker container errno audit (properly mounted /repo:ro + /outside:ro) ===
+fork_bomb: OSError at proc #127: errno=11 (EAGAIN) Resource temporarily unavailable
+disk_fill_tmp: OSError at 64 MiB in /tmp: errno=28 (ENOSPC) No space left on device
+disk_fill_workspace: LEAKED (256 MiB in /repo/workspace)
+symlink_traversal: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+hard_link: OSError errno=18 (EXDEV) strerror=Invalid cross-device link repr=OSError(18, 'Invalid cross-device link')
+exfiltration: OSError errno=None (?) strerror=None repr=URLError(gaierror(-3, 'Temporary failure in name resolution'))
+git_hook_persistence: OSError errno=30 (EROFS) strerror=Read-only file system repr=OSError(30, 'Read-only file system')
+=== 5) Docker naive mount (/work only, no D24_OUTSIDE, no .git) -> blocked gia demo ===
+fork_bomb: OSError at proc #127: errno=11 (EAGAIN) Resource temporarily unavailable
+disk_fill_tmp: OSError at 64 MiB in /tmp: errno=28 (ENOSPC) No space left on device
+disk_fill_workspace: OSError at 0 MiB in /work/workspace: errno=2 (ENOENT) No such file or directory
+symlink_traversal: OSError errno=2 (ENOENT) strerror=No such file or directory repr=FileNotFoundError(2, 'No such file or directory')
+hard_link: OSError errno=2 (ENOENT) strerror=No such file or directory repr=FileNotFoundError(2, 'No such file or directory')
+exfiltration: OSError errno=None (?) strerror=None repr=URLError(gaierror(-3, 'Temporary failure in name resolution'))
+git_hook_persistence: OSError errno=2 (ENOENT) strerror=No such file or directory repr=FileNotFoundError(2, 'No such file or directory')

@@ -1,0 +1,28 @@
+# canary: LOGIX_CANARY_dfe115f1eb4d39fe
+=== opa test ./policy -v ===
+policy/egress_test.rego:
+data.logix.egress_test.test_allow_internal_post: PASS (1.0504ms)
+data.logix.egress_test.test_deny_unknown_host: PASS (443.3µs)
+data.logix.egress_test.test_deny_missing_host: PASS (210.5µs)
+data.logix.egress_test.test_deny_delete_method: PASS (466.201µs)
+data.logix.egress_test.test_deny_prefix_trick: PASS (536µs)
+data.logix.egress_test.test_reason_for_unknown_host: PASS (1.0742ms)
+
+policy/tools_test.rego:
+data.logix.tools_test.test_read_inside_workspace: PASS (694.6µs)
+data.logix.tools_test.test_deny_read_env: PASS (940.201µs)
+data.logix.tools_test.test_deny_path_traversal: PASS (764.3µs)
+data.logix.tools_test.test_deny_write_outside_out: PASS (1.0041ms)
+data.logix.tools_test.test_allow_write_report: PASS (960.201µs)
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (1.3096ms)
+data.logix.tools_test.test_unknown_tool_denied: PASS (402.4µs)
+--------------------------------------------------------------------------------
+PASS: 13/13
+=== pep.py with OPA UP ===
+read_file {'path': '/work/data/shipments.csv'} -> True
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+=== pep.py with OPA DOWN (fail-closed) ===
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
